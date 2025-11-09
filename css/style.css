@@ -1,0 +1,125 @@
+
+/* ========== Core ==========
+*/
+:root{
+  --black:#0b0b0d;
+  --black-2:#111114;
+  --purple:#8b5cf6;
+  --purple-2:#a78bfa;
+  --text:#e7e7ec;
+  --muted:#a1a1aa;
+  --radius:18px;
+  --shadow:0 24px 64px rgba(0,0,0,.35);
+  --maxw:1200px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:radial-gradient(1200px 600px at 80% -10%, rgba(139,92,246,.18), transparent 60%),
+             radial-gradient(1000px 500px at -10% 10%, rgba(34,211,238,.12), transparent 50%),
+             var(--black);
+  color:var(--text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--purple); text-decoration:none}
+img{display:block; max-width:100%; height:auto}
+.container{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+.grid{display:grid; gap:24px}
+
+/* ========== Header ==========
+*/
+header{position:sticky; top:0; z-index:50; backdrop-filter: blur(10px);
+  background: rgba(11,11,13,.6); border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{display:flex; align-items:center; justify-content:space-between; height:72px}
+.brand{display:flex; align-items:center; gap:12px}
+.logo{width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg, var(--purple), #4c1d95);
+  display:grid; place-items:center; box-shadow:0 10px 30px rgba(139,92,246,.35)}
+.brand h1{font-size:18px; margin:0; letter-spacing:.6px}
+.nav-links{display:flex; gap:22px; align-items:center}
+.nav-links a{color:var(--text); opacity:.9; font-weight:500}
+.nav-links a:hover{opacity:1; color:var(--purple)}
+.cta{padding:10px 16px; border-radius:999px; border:1px solid rgba(139,92,246,.4);
+  color:var(--text); background:linear-gradient(180deg, rgba(139,92,246,.12), rgba(139,92,246,.04));
+  box-shadow:inset 0 0 0 1px rgba(139,92,246,.12)}
+.menu-btn{display:none; width:40px; height:40px; border-radius:10px; border:1px solid rgba(255,255,255,.1);
+  background:transparent; color:var(--text)}
+
+#mobileMenu{display:none; border-top:1px solid rgba(255,255,255,.06); background:rgba(11,11,13,.9)}
+#mobileMenu a{display:block; padding:14px 0; color:var(--text)}
+
+/* ========== Hero ==========
+*/
+.hero{padding:80px 0 40px}
+.pill{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px;
+  border:1px solid rgba(139,92,246,.35); background:rgba(139,92,246,.08); color:var(--purple-2);
+  font-weight:700; letter-spacing:.4px}
+.hero h2{font-size:52px; line-height:1.05; margin:16px 0 12px}
+.hero p{color:var(--muted); font-size:18px; max-width:680px}
+.hero-cta{display:flex; flex-wrap:wrap; gap:14px; margin-top:22px}
+.btn{display:inline-flex; align-items:center; gap:10px; padding:14px 18px; border-radius:14px;
+  border:1px solid rgba(255,255,255,.08); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  color:var(--text); font-weight:800}
+.btn.primary{border-color:rgba(139,92,246,.5); background:linear-gradient(180deg, rgba(139,92,246,.35), rgba(139,92,246,.18))}
+.btn:hover{transform:translateY(-1px); box-shadow:0 14px 36px rgba(0,0,0,.35)}
+
+/* Cards/Sections */
+.card{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+.section-title{font-size:28px; margin:0 0 12px}
+.section-sub{color:var(--muted); margin:0 0 24px}
+.services, .process, .portfolio, .pricing, .testimonials, .faq, .contact{padding:40px 0}
+.service{padding:18px; border-radius:16px; border:1px solid rgba(255,255,255,.06); background:var(--black-2)}
+.service h3{margin:10px 0 6px}
+.badge{display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(139,92,246,.16);
+  color:var(--purple-2); font-size:12px; font-weight:800; letter-spacing:.4px}
+
+/* Processo */
+.step{display:flex; gap:14px; align-items:flex-start}
+.step .no{width:36px; height:36px; border-radius:10px; background:rgba(139,92,246,.18);
+  display:grid; place-items:center; color:var(--purple-2); font-weight:900}
+
+/* Portfólio */
+.item{border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,.08); background:var(--black-2)}
+.thumb{aspect-ratio:16/10; background:linear-gradient(135deg, rgba(139,92,246,.22), rgba(34,211,238,.18));
+  display:grid; place-items:center; color:rgba(255,255,255,.85); font-weight:900}
+
+/* Preços */
+.price-card{padding:24px; border-radius:18px; border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(180deg, rgba(139,92,246,.12), rgba(255,255,255,.02))}
+.price{font-size:36px; font-weight:900}
+
+/* Depoimentos */
+.quote{font-size:16px; color:#d7d7db}
+.avatar{width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg, #4c1d95, var(--purple));
+  border:2px solid rgba(255,255,255,.18)}
+
+/* FAQ */
+details{border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:14px 16px; background:var(--black-2)}
+summary{cursor:pointer; font-weight:800}
+details[open]{background:linear-gradient(180deg, rgba(139,92,246,.08), rgba(255,255,255,.02))}
+
+/* Contato */
+.form{display:grid; gap:14px}
+.input{width:100%; padding:14px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.1);
+  background:#0f0f12; color:var(--text)}
+.input::placeholder{color:#8a8a92}
+
+/* Footer */
+footer{padding:32px 0; border-top:1px solid rgba(255,255,255,.08); color:var(--muted)}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.whatsapp-float{position:fixed; right:20px; bottom:20px; width:56px; height:56px; border-radius:50%;
+  display:grid; place-items:center; background:linear-gradient(135deg, var(--purple), #4c1d95); color:white;
+  border:1px solid rgba(255,255,255,.2); box-shadow:0 18px 40px rgba(139,92,246,.4)}
+
+/* Responsivo */
+@media (max-width:1024px){ .hero h2{font-size:40px} }
+@media (max-width:768px){
+  .nav-links{display:none}
+  .menu-btn{display:inline-grid; place-items:center}
+  .hero{padding:48px 0 24px}
+  .hero h2{font-size:34px}
+}

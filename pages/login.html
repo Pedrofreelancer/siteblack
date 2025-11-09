@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>Login - Área do Aluno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css"></head><body>
+<header>
+  <div class="container nav">
+    <div class="brand" style="display:flex;align-items:center;gap:12px">
+      <div class="logo" style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#4c1d95)"></div>
+      <h1>Assessoria Black 360</h1>
+    </div>
+    <nav class="nav-links">
+      <a href="../index.html">Início</a>
+      <a href="../pages/sobre.html">Sobre</a>
+      <a href="../pages/servicos.html">Serviços</a>
+      <a href="../pages/portfolio.html">Portfólio</a>
+      <a href="../pages/planos.html">Planos</a>
+      <a href="../pages/cursos.html">Cursos</a>
+      <a href="../pages/contato.html" class="cta">Fale conosco</a>
+      <a href="../pages/login.html">Área do Aluno</a>
+    </nav>
+  </div>
+</header>
+
+<section class="contact"><div class="container card" style="max-width:560px">
+  <h3 class="section-title">Área do Aluno</h3>
+  <p class="muted">Use o usuário de teste: <strong>aluno@black360.com</strong> | <strong>senha123</strong></p>
+  <form class="form" id="loginForm">
+    <input class="input" type="email" id="email" placeholder="Seu e-mail" required>
+    <input class="input" type="password" id="password" placeholder="Sua senha" required>
+    <button class="btn primary" type="submit">Entrar</button>
+  </form>
+</div></section>
+<footer><div class="container center muted">© <span id="year"></span> Assessoria Black 360</div></footer>
+<script src="../js/script.js"></script>
+<script src="../js/modules/auth.js"></script>
+<script>
+seedUser();
+document.getElementById('loginForm').addEventListener('submit', function(e){ e.preventDefault();
+  const ok = login(document.getElementById('email').value, document.getElementById('password').value);
+  if(ok){ window.location.href = 'area-aluno.html'; } else { alert('Credenciais inválidas.'); }
+});
+</script>
+</body></html>
